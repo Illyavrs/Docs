@@ -22,10 +22,13 @@ Passing automated tests is not the same as working in a real game client. This p
 - Player replay resubmission: bounded `.osr` parsing and decompression, account and map binding, atomic private replay storage, idempotent retries and mandatory staff review. Offline lazer IDs are accepted only by the manual-review parser; native publication continues to require strict identity binding. These summaries are claims, not gameplay verification. Failed native replay accuracy falls back to legacy judgement counters when the partial maximum cannot be reconstructed. Resubmissions retain stable/lazer client identity and separate `submission_origin=replay`; normal native publication cannot approve them.
 - Relax (RX) partitions, pp calculation and score conversion.
 - Room score tokens, rounds and recovery after restart.
-- Launcher guard, cleanup and compatibility rejection.
+- Launcher guard, recovery and compatibility checks.
+- Transfiguration on lazer `2026.1005.1`, `2026.1215.0` and `2026.1222.0`: one DLL, compiled against the oldest, passes its contract checks on all three official Windows builds. The unmodified game was also started without a window with the DLL in `rulesets`: the server setting, sign-in with a saved session, separation of official and private sign-in data, and the return to the official servers for a missing, invalid or incompatible setup all pass against a local test server.
+- Unlisted players: removed from pp, country, playtime, top-play and beatmap rankings and from rank history on the website, stable and lazer, with permission checks. Sign-in, score submission and profiles stay available.
 
 ## Not verified yet
 
+- The directly installed DLL, and any lazer release after `2026.1005.1`, with a visible game window: manual sign-in, play and score submission.
 - Spectating on stable and lazer.
 - Private messages in the game client.
 - Replay playback inside the game.

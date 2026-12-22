@@ -3,13 +3,13 @@ title: Kaleidoscope launcher
 description: What the launcher does, how it handles lazer data, and how to build it.
 ---
 
-Kaleidoscope is a Windows GUI launcher. It starts stable or lazer against your server, shows status, and cleans up the temporary bridge it loads into lazer.
+Kaleidoscope is a Windows GUI launcher. It starts stable or lazer against your server, and shows status. Players who do not want a launcher can [install the DLL directly](./connecting-players.md).
 
 ## Server URL
 
 Players enter an HTTPS base URL such as `https://your-illyaverse.example`: a full ASCII DNS name with no credentials, path, query or fragment. IP addresses, single-label hosts, trailing dots and `ppy.sh` names are rejected. lazer may use a custom HTTPS port; stable always uses 443, so the launcher disables stable for other ports.
 
-The URL is captured at launch. Changing it affects the next launch only. If the bridge is missing, incompatible or the connection fails, the launcher stops; it never switches to the official servers.
+The URL is captured at launch. Changing it affects the next launch only. Any lazer release can be started; one that was not tested is labelled. If the bridge is missing, cannot protect the game or the connection fails, the launcher stops; it never switches to the official servers.
 
 ## lazer data
 
@@ -19,13 +19,13 @@ The URL is captured at launch. Changing it affects the next launch only. If the 
 
 ## Linux
 
-The launcher also runs on Linux x64, for lazer only. It hosts the installed game with its own `libhostfxr.so`, tracks the process through `/proc` and keeps its data under `$XDG_DATA_HOME` (`~/.local/share`). Choose the lazer `osu.AppImage` (run `chmod +x` on it first); it is extracted once into the launcher's private folder, and an extracted install also works. osu!stable is not supported. Only lazer 2026.1005.1-tachyon (linux-x64) is accepted, and the GUI needs GTK 3 and WebKitGTK 4.1.
+The launcher also runs on Linux x64, for lazer only. It hosts the installed game with its own `libhostfxr.so`, tracks the process through `/proc` and keeps its data under `$XDG_DATA_HOME` (`~/.local/share`). Choose the lazer `osu.AppImage` (run `chmod +x` on it first); it is extracted once into the launcher's private folder, and an extracted install also works. osu!stable is not supported. The GUI needs GTK 3 and WebKitGTK 4.1.
 
 This build is experimental. The host (hostfxr and startup hook) and the process handling are covered by tests on Linux, but it has not been run against a real game yet.
 
 ## Clean-up
 
-After the game exits normally, a separate guard process removes the bridge DLL it placed, but only if it is unchanged and still identifiable. After a crash or power loss, opening the launcher shows the recovery result; use **Retry cleanup** if files remain. It will not delete unknown rulesets. The `.kaleidoscope.lock` files in `rulesets` are intentional mutexes and do not mean the game is running.
+The bridge runs from the launcher's own folder, so nothing is left in the game after it closes. Earlier versions copied the DLL into `rulesets`; if one of them was interrupted, the launcher shows the recovery result and **Retry cleanup** removes that copy. A DLL that the player installed is never removed. The `.kaleidoscope.lock` files in `rulesets` are leftover mutexes and do not mean the game is running.
 
 ## Building
 

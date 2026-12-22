@@ -12,7 +12,7 @@ The admin panel shows the areas an account has permission for (for example `chat
 | Permission                           | Allows                                                                              |
 | ------------------------------------ | ----------------------------------------------------------------------------------- |
 | `roles.manage`                       | Create, edit, assign and remove roles within your own permissions                   |
-| `users.moderate`                     | See account emails; restrict or unrestrict other accounts                           |
+| `users.moderate`                     | See account emails; restrict or unrestrict other accounts; remove accounts from rankings |
 | `users.sessions.revoke`              | Revoke website, stable and lazer sign-ins of accounts you may manage                |
 | `chat.moderate`                      | Look up players and set or clear timed chat silences                                |
 | `beatmaps.moderate`                  | Change beatmap difficulty status                                                    |
@@ -31,6 +31,7 @@ The admin panel shows the areas an account has permission for (for example `chat
 - At least one unrestricted account with `*` must always remain.
 - A role manager with limited permissions can only add or remove permissions they hold, cannot lower a higher-permission account, and cannot revoke its sign-ins.
 - Restricting an account needs `users.moderate`; restricting one with `*` also needs `*`, and nobody can restrict themselves.
+- **Remove from rankings** (unlisted) needs `users.moderate` and a higher rank than the player; staff may also unlist themselves. The player can still sign in, play and submit scores, and the profile still shows pp, but the account holds no place in any ranking or leaderboard. Bot accounts are unlisted by default.
 - `beatmap_nominator` has chat, upload, import, moderate, request and review permissions only. Role names carry no authority.
 
 ## Role badges

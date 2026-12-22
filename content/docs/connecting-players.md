@@ -16,13 +16,27 @@ Players follow the **Connect** page on your site. This page explains what sits b
 | Client     | Method                                                                                                                                                                          |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | osu!stable | A shortcut with `-devserver <your-domain>` (root domain only, no scheme, path or port; always port 443), or the Kaleidoscope launcher                                           |
-| osu!lazer  | Kaleidoscope launches the official install with the Transfiguration bridge. The beatmap library and game settings are reused; only sign-in data is stored separately per server |
+| osu!lazer  | Kaleidoscope launches the official install with the Transfiguration bridge, or the player installs the bridge DLL directly (below). The beatmap library and game settings are reused; only sign-in data is stored separately per server |
 
-Both paths reject official `ppy.sh` addresses, and a failed connection never falls back to the official servers.
+All methods reject official `ppy.sh` addresses. A launcher session that cannot connect never falls back to the official servers.
 
-## Supported lazer version
+## Installing the DLL without the launcher
 
-Transfiguration is built for exact stock files listed in the package's `compatibility.json` (currently `2026.1005.1-tachyon`, runtime 10.0.12). Matching version text is not enough if the file hashes differ. After a lazer update, ship a new launcher and bridge package; do not replace the DLL alone.
+1. Take `osu.Game.Rulesets.Transfiguration.dll` from the launcher package.
+2. In osu!lazer, open Settings, open the osu! folder, then close the game.
+3. Put the DLL in the `rulesets` folder there. Create the folder if needed.
+4. Start osu!lazer, search the settings for **Illyaverse** and enter your server address.
+5. Restart osu!lazer and sign in with the account of your server.
+
+The address can also be written by hand: `Server = https://your-illyaverse.example` in `illyaverse.ini`, next to `game.ini`.
+
+This DLL is active every time osu!lazer starts. Without an address, with an invalid address, or in an osu! release that the DLL cannot protect, the game starts as an ordinary official session, and the same settings page says which server is in use. Official and private sign-in data are kept apart in both directions. To go back, clear the address or delete the DLL.
+
+## Supported lazer versions
+
+The bridge checks the parts of the game it needs, not the version number, so an ordinary lazer update does not need a new package. If an update removes something required, the launcher stops with a reason and a directly installed DLL plays on the official servers; ship a new DLL then. If only a convenience is affected, such as audio previews, that one feature is switched off.
+
+The same DLL is tested with `2026.1005.1`, `2026.1215.0` and `2026.1222.0`. It must be compiled against the oldest of them. See [Status](./status.md) for what those tests cover.
 
 ## Testing on one Windows PC
 

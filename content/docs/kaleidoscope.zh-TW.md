@@ -3,13 +3,13 @@ title: Kaleidoscope 啟動器
 description: 啟動器做什麼、如何處理 lazer 資料，以及如何建置。
 ---
 
-Kaleidoscope 是 Windows 的圖形啟動器。它讓 stable 或 lazer 連到你的伺服器、顯示狀態，並清理載入 lazer 的暫存橋接。
+Kaleidoscope 是 Windows 的圖形啟動器。它讓 stable 或 lazer 連到你的伺服器、並顯示狀態。不想用啟動器的玩家可以[直接安裝 DLL](./connecting-players.md)。
 
 ## 伺服器網址
 
 玩家填入 HTTPS 基底網址，例如 `https://your-illyaverse.example`：完整的 ASCII DNS 名稱，不含登入資訊、路徑、查詢參數或 fragment。IP、單段主機名稱、尾端句點與 `ppy.sh` 名稱都會被拒絕。lazer 可以使用自訂 HTTPS 連接埠；stable 固定 443，所以其他連接埠時啟動器會停用 stable。
 
-網址在啟動時固定，之後修改只影響下一次啟動。橋接缺少、不相容或連線失敗時，啟動器會停止，絕不會切回官方伺服器。
+網址在啟動時固定，之後修改只影響下一次啟動。任何 lazer 版本都能啟動，未測試的版本會標示出來。橋接缺少、無法保護遊戲或連線失敗時，啟動器會停止，絕不會切回官方伺服器。
 
 ## lazer 資料
 
@@ -19,13 +19,13 @@ Kaleidoscope 是 Windows 的圖形啟動器。它讓 stable 或 lazer 連到你�
 
 ## Linux
 
-啟動器也能在 Linux x64 上執行，僅支援 lazer。它用遊戲自己的 `libhostfxr.so` 載入已安裝的遊戲、透過 `/proc` 追蹤程序，資料放在 `$XDG_DATA_HOME`（`~/.local/share`）。請選擇 lazer 的 `osu.AppImage`（先用 `chmod +x` 設為可執行）；它會被解壓縮一次到啟動器的私有資料夾，也可以直接選擇已解壓縮的安裝。不支援 osu!stable。只接受 lazer 2026.1005.1-tachyon（linux-x64），圖形介面需要 GTK 3 與 WebKitGTK 4.1。
+啟動器也能在 Linux x64 上執行，僅支援 lazer。它用遊戲自己的 `libhostfxr.so` 載入已安裝的遊戲、透過 `/proc` 追蹤程序，資料放在 `$XDG_DATA_HOME`（`~/.local/share`）。請選擇 lazer 的 `osu.AppImage`（先用 `chmod +x` 設為可執行）；它會被解壓縮一次到啟動器的私有資料夾，也可以直接選擇已解壓縮的安裝。不支援 osu!stable。圖形介面需要 GTK 3 與 WebKitGTK 4.1。
 
 這個版本仍是實驗性質。載入程式（hostfxr 與 startup hook）與程序處理在 Linux 上有測試涵蓋，但尚未用真實的遊戲跑過。
 
 ## 清理
 
-遊戲正常結束後，獨立的監護程序會移除它放入的橋接 DLL，但只在檔案未被更動且仍可辨識時才刪除。當機或斷電後，開啟啟動器會顯示復原結果；若有殘留，使用「重試清理」。它不會刪除未知的 ruleset。`rulesets` 裡的 `.kaleidoscope.lock` 是刻意保留的互斥鎖，不代表遊戲正在執行。
+橋接從啟動器自己的資料夾載入，遊戲關閉後不會留下任何檔案。舊版啟動器會把 DLL 複製到 `rulesets`；如果當時異常中斷，啟動器會顯示復原結果，「重試清理」會移除那份檔案。玩家自己安裝的 DLL 絕不會被刪除。`rulesets` 裡的 `.kaleidoscope.lock` 是遺留的互斥鎖，不代表遊戲正在執行。
 
 ## 建置
 
